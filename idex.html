@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Usine à Éponges 🧽</title>
+		<style>
+			body {
+				background: linear-gradient(180deg, #e0f7fa, #b2ebf2);
+				font-family: "Comic Sans MS", sans-serif;
+				text-align: center;
+				padding: 40px;
+				color: #004d40;
+			}
+			h1 {
+				font-size: 2.5em;
+			}
+			#sponge {
+				width: 150px;
+				cursor: pointer;
+				transition: transform 0.1s;
+			}
+			#sponge:active {
+				transform: scale(0.9);
+			}
+			.stats {
+				margin-top: 20px;
+				font-size: 1.3em;
+			}
+			.shop {
+				margin-top: 40px;
+			}
+			button {
+				background: #26a69a;
+				color: white;
+				border: none;
+				border-radius: 10px;
+				padding: 10px 20px;
+				cursor: pointer;
+				font-size: 1em;
+				margin: 10px;
+				transition: background 0.2s;
+			}
+			button:hover {
+				background: #00796b;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>🧽 Usine à Éponges</h1>
+		<p>Clique sur l’éponge pour en fabriquer !</p>
+
+		<img
+			id="sponge"
+			src="assets/eponge-vegetale-speciale-gros-travaux.jpg"
+			alt="Éponge"
+		/>
+
+		<div class="stats">
+			<p>Éponges fabriquées : <span id="sponges">0</span></p>
+			<p>Éponges par seconde : <span id="eps">0</span></p>
+		</div>
+
+		<div class="shop">
+			<h2>Boutique 🏭</h2>
+			<button id="buyWorker">👷 Ouvrier (coût : 20)</button>
+			<button id="buyMachine">⚙️ Machine (coût : 100)</button>
+		</div>
+
+		<script>
+			let sponges = 0;
+			let eps = 0; // éponges par seconde
+			let workers = 0;
+			let machines = 0;
+
+			const spongeEl = document.getElementById("sponge");
+			const spongesEl = document.getElementById("sponges");
+			const epsEl = document.getElementById("eps");
+			const buyWorkerBtn = document.getElementById("buyWorker");
+			const buyMachineBtn = document.getElementById("buyMachine");
+
+			spongeEl.addEventListener("click", () => {
+				sponges++;
+				updateDisplay();
+			});
+
+			buyWorkerBtn.addEventListener("click", () => {
+				if (sponges >= 20) {
+					sponges -= 20;
+					workers++;
+					eps += 1;
+					updateDisplay();
+				}
+			});
+
+			buyMachineBtn.addEventListener("click", () => {
+				if (sponges >= 100) {
+					sponges -= 100;
+					machines++;
+					eps += 5;
+					updateDisplay();
+				}
+			});
+
+			function updateDisplay() {
+				spongesEl.textContent = Math.floor(sponges);
+				epsEl.textContent = eps;
+			}
+
+			// Production automatique
+			setInterval(() => {
+				sponges += eps / 10; // toutes les 100ms
+				updateDisplay();
+			}, 100);
+		</script>
+	</body>
+</html>
